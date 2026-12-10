@@ -15,6 +15,11 @@ public final class StandardOutput {
             true,
             Charset.forName(System.getProperty("stdout.encoding", ""), Charset.defaultCharset()));
 
+    static {
+        // The classic Windows console renders escape sequences only once this is on.
+        WindowsConsole.enableVirtualTerminalProcessing();
+    }
+
     private StandardOutput() {}
 
     /**
