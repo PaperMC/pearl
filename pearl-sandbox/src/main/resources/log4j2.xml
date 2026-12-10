@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- shutdownHook="disable": ConsoleShutdown stops logging once the sandbox has stopped. -->
+<Configuration status="WARN" shutdownHook="disable">
+  <Appenders>
+    <PearlConsole name="Console">
+      <PatternLayout pattern="%pearlHighlight{[%d{HH:mm:ss} %level] [%t]:} %msg%n"/>
+    </PearlConsole>
+    <File name="File" fileName="sandbox.log">
+      <PatternLayout pattern="[%d{HH:mm:ss} %level] [%t]: %pearlStripAnsi{%msg}%n"/>
+    </File>
+    <Async name="Async">
+      <AppenderRef ref="Console"/>
+      <AppenderRef ref="File"/>
+    </Async>
+  </Appenders>
+  <Loggers>
+    <Root level="info">
+      <AppenderRef ref="Async"/>
+    </Root>
+  </Loggers>
+</Configuration>
