@@ -24,7 +24,8 @@ public final class TerminalShutdown {
     }
 
     /**
-     * Runs JLine's cleanup, which restores the terminal. Only the first call does anything.
+     * Runs JLine's cleanup, which restores the terminal, then puts back the Windows console mode
+     * {@link StandardOutput} changed, if it did. Only the first call does anything.
      */
     public static void restore() {
         synchronized (TerminalShutdown.class) {
@@ -34,5 +35,6 @@ public final class TerminalShutdown {
             restored = true;
         }
         ShutdownHooks.runTasks();
+        WindowsConsole.restore();
     }
 }

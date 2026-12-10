@@ -41,9 +41,9 @@ dependencies {
 ```
 
 pearl depends only on `jline-reader`, so choose a JLine terminal provider yourself, normally `jline-terminal-ffm`. Run
-with `--enable-native-access=ALL-UNNAMED` so the JVM allows its native calls, or `org.jline.terminal.ffm` instead of
-`ALL-UNNAMED` on the module path. Without a provider, JLine falls back to its exec provider, which is slower and runs
-external commands like `stty`.
+with `--enable-native-access=ALL-UNNAMED` so the JVM allows its native calls, and pearl's own on Windows, or
+`org.jline.terminal.ffm,io.papermc.pearl.console` instead of `ALL-UNNAMED` on the module path. Without a provider, JLine
+falls back to its exec provider, which is slower and runs external commands like `stty`.
 
 The modules are named `io.papermc.pearl.console` and `io.papermc.pearl.console.log4j`, and work on the class path or
 the module path.
