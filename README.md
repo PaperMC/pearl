@@ -119,6 +119,10 @@ console.stopping();
 The console uses only the settings for its mode: `terminal(...)` or `plain(...)`. The reader factory gets a builder that
 already has the terminal.
 
+`ConsoleKeys.bindKeypad(reader)` makes the numeric keypad work at the prompt. JLine puts the terminal in application
+keypad mode while reading, where many terminals send escape sequences for keypad keys that JLine doesn't bind, so they
+type stray letters instead. Call it in the reader factory, after building the reader.
+
 ### Printing
 
 `PearlConsoleAppender.attach` sends the `PearlConsole` appenders' output to the console; before that, and after

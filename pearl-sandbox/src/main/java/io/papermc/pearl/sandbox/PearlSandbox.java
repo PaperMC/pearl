@@ -13,6 +13,7 @@ import static net.kyori.adventure.text.format.TextDecoration.UNDERLINED;
 import static net.kyori.adventure.text.minimessage.MiniMessage.miniMessage;
 
 import io.papermc.pearl.console.ConsoleColorLevel;
+import io.papermc.pearl.console.ConsoleKeys;
 import io.papermc.pearl.console.PearlConsole;
 import io.papermc.pearl.console.log4j.ConsoleShutdown;
 import io.papermc.pearl.console.log4j.PearlConsoleAppender;
@@ -77,6 +78,7 @@ public final class PearlSandbox {
                                     .option(LineReader.Option.DISABLE_EVENT_EXPANSION, true)
                                     .option(LineReader.Option.INSERT_TAB, false)
                                     .build();
+                            ConsoleKeys.bindKeypad(reader);
                             this.logTerminal(reader.getTerminal());
                             return reader;
                         })
