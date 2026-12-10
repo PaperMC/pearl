@@ -232,7 +232,7 @@ name matches the root logger. Loggers that match none of them use the default pa
 | Property | Does |
 |----------|------|
 | `terminal.jline` | `true` or `false` forces terminal or plain mode. |
-| `net.kyori.ansi.colorLevel` | Overrides color detection: `none`, `indexed8`, `indexed16`, `indexed256`, or `truecolor`. Useful for a panel that shows colors but starts the server without a terminal. |
+| [`net.kyori.ansi.colorLevel`](https://docs.papermc.io/adventure/serializer/ansi/#usage) | Overrides color detection: `none`, `indexed8`, `indexed16`, `indexed256`, or `truecolor`. Useful for a panel that shows colors but starts the server without a terminal. |
 | `terminal.ansi` | `false` turns colors off. |
 | `terminal.keepMinecraftFormatting` | `true` leaves legacy `§` codes in the output as they are. |
 | `org.jline.terminal.softwareSignals` | Left as set; pearl sets it to `false` otherwise (see [Keys](#keys)). |
