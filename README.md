@@ -90,11 +90,15 @@ PearlConsole.Builder builder = PearlConsole.builder()
         .commands(server::runCommand) // each line as entered, blank or not, on the console's thread
         // Used with a terminal:
         .terminal(terminal -> terminal.prompt("> ")
-                .reader(reader -> reader.variable(LineReader.HISTORY_FILE, Path.of(".console_history"))
-                        .completer(completer)
-                        .highlighter(highlighter)
-                        .parser(parser)
-                        .build())
+                .reader(builder -> {
+                    LineReader reader = builder.variable(LineReader.HISTORY_FILE, Path.of(".console_history"))
+                            .completer(completer)
+                            .highlighter(highlighter)
+                            .parser(parser)
+                            .build();
+                    ConsoleKeys.bindKeypad(reader); // see "Keys"
+                    return reader;
+                })
                 // ^C discards the line being typed; on an empty line, it stops the server here
                 .onInterrupt(line -> {
                     if (line.isEmpty()) {
@@ -118,10 +122,6 @@ console.stopping();
 
 The console uses only the settings for its mode: `terminal(...)` or `plain(...)`. The reader factory gets a builder that
 already has the terminal.
-
-`ConsoleKeys.bindKeypad(reader)` makes the numeric keypad work at the prompt. JLine puts the terminal in application
-keypad mode while reading, where many terminals send escape sequences for keypad keys that JLine doesn't bind, so they
-type stray letters instead. Call it in the reader factory, after building the reader.
 
 ### Printing
 
@@ -155,6 +155,11 @@ In terminal mode, pearl binds these keys at the prompt:
 These are keys, not signals. pearl sets `org.jline.terminal.softwareSignals=false` before opening the terminal, unless
 it's already set: with software signals on, JLine raises `^C` as a signal as well as passing it to the reader, and one
 press can interrupt two reads ([jline/jline3#2488](https://github.com/jline/jline3/issues/2488)).
+
+The numeric keypad needs one more call. JLine puts the terminal in application keypad mode while reading, where many
+terminals send escape sequences for keypad keys that JLine doesn't bind, so they type stray letters instead. Call
+`ConsoleKeys.bindKeypad(reader)` in the reader factory, after building the reader, as the example does, and the keypad
+types digits and operators and its Enter submits the line.
 
 ## Log4j configuration
 
@@ -210,9 +215,9 @@ Styles are words separated by spaces: colors (`red`, `bright_red`, `bg_red`, `de
 `bg_#202020`), which become the closest color the console can show, and attributes (`bold`, `dim`, `underline`,
 `blink`, `reverse`, `hidden`, `normal`).
 
-`<PearlLoggerNamePatternSelector>` picks a pattern by logger name. Keys are logger names separated by commas, where a
-name ending in `.` matches the whole package and an empty name matches the root logger. Loggers that match none of them
-use the default pattern:
+`<PearlLoggerNamePatternSelector>` picks a pattern by logger name; Log4j's own selectors pick by level, marker, or
+script. Keys are logger names separated by commas, where a name ending in `.` matches the whole package and an empty
+name matches the root logger. Loggers that match none of them use the default pattern:
 
 ```xml
 <PatternLayout>
