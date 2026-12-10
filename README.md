@@ -34,7 +34,7 @@ repositories {
 }
 
 dependencies {
-    implementation(platform("io.papermc.pearl:pearl-bom:0.0.1"))
+    implementation(platform("io.papermc.pearl:pearl-bom:0.0.2"))
     implementation("io.papermc.pearl:pearl-console-log4j")
     runtimeOnly("org.jline:jline-terminal-ffm:4.7.1")
 }
