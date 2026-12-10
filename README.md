@@ -12,15 +12,15 @@ while the server logs. Without a terminal, such as under a service manager or a 
 lines on standard input and output instead. Colors follow what the console can show. On shutdown, the prompt is cleared
 and logging keeps going until the server has finished stopping.
 
-Paper, Velocity and Better Fabric Console use pearl for their consoles.
+Paper, Velocity, and Better Fabric Console use pearl for their consoles.
 
 pearl leaves each job to the library that already does it. Your server builds the `LineReader`, so completion,
-highlighting, history and key bindings are configured the usual JLine way. Logging goes through an ordinary Log4j
+highlighting, history, and key bindings are configured the usual JLine way. Logging goes through an ordinary Log4j
 appender and pattern converters, configured in `log4j2.xml`.
 
 | Module | What it has |
 |--------|-------------|
-| `pearl-console` | The console: `PearlConsole`, color level detection, and terminal shutdown. Depends on `jline-reader`, `slf4j-api` and kyori's `ansi`. |
+| `pearl-console` | The console: `PearlConsole`, color level detection, and terminal shutdown. Depends on `jline-reader`, `slf4j-api`, and kyori's `ansi`. |
 | `pearl-console-log4j` | Log4j support: the `PearlConsole` appender, pattern converters, a pattern selector, and shutdown. Depends on `pearl-console` and `log4j-core`. |
 | `pearl-bom` | A bill of materials: import it as a platform to get matching versions of all pearl modules without giving each one a version. |
 
@@ -187,10 +187,10 @@ press can interrupt two reads ([jline/jline3#2488](https://github.com/jline/jlin
 `<PearlConsole>` is the console's appender. It formats each event with its layout and prints it through the attached
 console, above the prompt. Until a console is attached, and after it's detached, it prints to the process's real
 standard output instead, even if `System.out` has been redirected into logging, so nothing logged at startup is lost.
-It takes the usual appender settings: `name`, a layout, a filter and `ignoreExceptions`.
+It takes the usual appender settings: `name`, a layout, a filter, and `ignoreExceptions`.
 
 pearl's converters color their output for the console's color level (`ConsoleColorLevel`), so the same configuration
-works whether the console shows full color, 256 colors, 16 or none, and hex colors become the closest color it can
+works whether the console shows full color, 256 colors, 16, or none, and hex colors become the closest color it can
 show. Log4j's own `%highlight` and `%style` decide on colors once, when the configuration loads, and always write hex
 colors as 24-bit color, so use pearl's for the console. Messages can carry colors of their own, rendered for the
 console's level, so log files use `%pearlStripAnsi` to remove them.
@@ -223,7 +223,7 @@ use the default pattern:
 | Property | Does |
 |----------|------|
 | `terminal.jline` | `true` or `false` forces terminal or plain mode. |
-| `net.kyori.ansi.colorLevel` | Overrides color detection: `none`, `indexed8`, `indexed16`, `indexed256` or `truecolor`. Useful for a panel that shows colors but starts the server without a terminal. |
+| `net.kyori.ansi.colorLevel` | Overrides color detection: `none`, `indexed8`, `indexed16`, `indexed256`, or `truecolor`. Useful for a panel that shows colors but starts the server without a terminal. |
 | `terminal.ansi` | `false` turns colors off. |
 | `terminal.keepMinecraftFormatting` | `true` leaves legacy `§` codes in the output as they are. |
 | `org.jline.terminal.softwareSignals` | Left as set; pearl sets it to `false` otherwise (see [Keys](#keys)). |
@@ -240,7 +240,7 @@ use the default pattern:
 | `terminal.ansi=true` | `net.kyori.ansi.colorLevel` |
 | `${tca:disableAnsi}` with `%highlight` or `%style` | `%pearlHighlight` or `%pearlStyle`, which follow the console's color level |
 
-`terminal.jline`, `terminal.keepMinecraftFormatting` and `terminal.ansi=false` work as before.
+`terminal.jline`, `terminal.keepMinecraftFormatting`, and `terminal.ansi=false` work as before.
 
 ## Building
 
