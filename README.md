@@ -251,6 +251,9 @@ name matches the root logger. Loggers that match none of them use the default pa
 
 `terminal.jline`, `terminal.keepMinecraftFormatting`, and `terminal.ansi=false` work as before.
 
+`SimpleTerminalConsole` disabled JLine's event expansion, which expands `!!` and removes backslashes. pearl leaves the
+reader's options to you, so to keep it off, set `LineReader.Option.DISABLE_EVENT_EXPANSION` in your reader factory.
+
 ## Building
 
 ```sh
